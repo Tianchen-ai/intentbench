@@ -1,4 +1,4 @@
-"""Load IntentDSL operator examples from an Intent source checkout (`INTENT_ROOT`)."""
+"""Load IntentDSL author programs from a selected checkout or installed package."""
 
 from __future__ import annotations
 
@@ -10,30 +10,28 @@ import sys
 from types import ModuleType
 from typing import Any
 
+from .checkout import example_source
+
 _CACHE: dict[Path, ModuleType] = {}
 
 
 def resolve_intent_root(env: Any = None) -> Path:
-    """Resolve the Intent repository checkout containing `examples/<domain>/`."""
-    candidates: list[Path] = []
-    env_root = getattr(env, "intent_root", None) if env is not None else None
-    if env_root:
-        candidates.append(Path(env_root))
-    raw_env = os.environ.get("INTENT_ROOT", "").strip()
-    if raw_env:
-        candidates.append(Path(raw_env))
-    import intentdsl
-    package = Path(intentdsl.__file__).resolve().parent
-    if not candidates:
-        candidates.extend((package, package.parents[1]))
-    if not candidates[0].is_absolute():
-        candidates[0] = candidates[0].resolve()
+    """Resolve the root containing `examples/<domain>/` for the selected compiler."""
+    selected = getattr(env, "intent_root", None) or os.environ.get("INTENT_ROOT", "").strip()
+    if selected:
+        candidates = [Path(selected)]
+    else:
+        import intentdsl
+        package = Path(intentdsl.__file__).resolve().parent
+        candidates = [package]
+        if package.parent.name == "python":
+            candidates.append(package.parents[1])
     for cand in candidates:
-        root = cand.expanduser().resolve()
-        if (root / "examples" / "__init__.py").is_file():
+        root = example_source(cand)
+        if root is not None:
             return root
     raise FileNotFoundError(
-        "Intent examples checkout not found; set INTENT_ROOT=/path/to/intentdsl or pass --intent-root"
+        "IntentDSL examples missing. Select a root containing examples/ with --intent-root."
     )
 
 

@@ -1,3 +1,3 @@
 # Reference catalogue
 
-The v0.6 tables provide the workload catalogue for the optional scoreboard. Their labels are translated into English. Values and implementation identifiers retain their original meaning. Use the measurement tables in the top-level data directory for the evaluation.
+The v0.6 tables define workloads and reference identifiers for the optional scoreboard. Use the reports written by a run for measurements on your own host. See the [handbook](../docs/README.md) for paired measurements and aggregation.

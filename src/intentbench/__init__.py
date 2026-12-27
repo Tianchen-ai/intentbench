@@ -1,4 +1,4 @@
-"""Public benchmark API; importing it requires neither Intent nor a device SDK."""
+"""The benchmark API can be imported without IntentDSL or a device SDK."""
 
 from importlib import import_module
 
@@ -7,7 +7,7 @@ try:
 
     __version__ = _pkg_version("intentbench")
 except Exception:
-    __version__ = "1.0.0"
+    __version__ = "1.0.1"
 
 _EXPORTS = {
     "Case": (".model", "Case"),

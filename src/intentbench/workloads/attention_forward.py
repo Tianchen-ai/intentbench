@@ -1,8 +1,7 @@
-"""Historical causal attention workload on the current compiler.
+"""Causal attention with equal query and key/value head counts.
 
-This keeps the original single-head-family forward contract so the V2 compiler
-is measured against the same mathematical workload as the paper baseline.  The
-online fold workload remains separate for the new compositional experiment.
+This workload compares one forward output. The online statistics workload
+has a separate contract that also checks its additional row outputs.
 """
 
 import math

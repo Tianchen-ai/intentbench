@@ -1,7 +1,8 @@
 include LICENSE THIRD_PARTY.md README.md README.zh-CN.md PYPI.md
 recursive-include examples *.py *.md *.json
-recursive-include docs *.md *.html *.png *.csv
+recursive-include docs *.md *.yml *.png *.csv
+include results/README.md
 recursive-include results/v0.6 *.csv
-recursive-include tests *.py
+recursive-include tests *.py *.csv
 recursive-include tools *.py
 global-exclude __pycache__ *.py[cod]

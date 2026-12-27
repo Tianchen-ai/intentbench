@@ -36,8 +36,14 @@ Install `intentbench[compiler]` for IntentDSL bindings. Hardware measurements ne
 
 ## Reading a performance result
 
-A label on the left identifies the device and the reference corpus. The bars show two generated targets for the same inputs. Each bar is the geometric mean of reference time divided by generated time. The 44 and 32 tasks give 304 operator comparisons across the two cards and two targets.
+Each figure shows eight operators and the geometric mean over the **whole** reference set. Gray marks the handwritten reference at 1. Blue and red show the generated Triton and cuTile programs. The speedup is reference time divided by generated time. Higher is faster.
 
-![Operator comparisons](docs/assets/gpu.png)
+**44 Triton references.** On H100, split-K paged attention reaches 4.13× with Triton output and 3.84× with cuTile output.
 
-[Underlying groups](docs/assets/gpu.csv) · [Matched FlashInfer cases](docs/assets/flashinfer.png) · [Factorial effects](docs/assets/interactions.png) · [Apache 2.0](LICENSE) · [Third-party software](THIRD_PARTY.md)
+![Eight Triton reference workloads and the 44-task geometric mean](docs/assets/gpu.png)
+
+**32 cuTile references.** Dense attention falls below parity on the 5090 D for both generated targets and exceeds it on H100.
+
+![Eight cuTile reference workloads and the 32-task geometric mean](docs/assets/cutile.png)
+
+Across two devices and two targets these groups give 304 comparisons. [Shapes and individual timings](docs/assets/gpu-cases.csv) · [Grouped results](docs/assets/gpu.csv) · [FlashInfer and schedule interactions](docs/README.md) · [Apache 2.0](LICENSE) · [Third-party software](THIRD_PARTY.md)

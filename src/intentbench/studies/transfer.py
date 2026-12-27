@@ -24,9 +24,12 @@ CONTROL_ONLY = {"column_pivots", "lu_factor"}
 
 
 def definition(name):
-    from examples.linalg import elimination, projections
+    from importlib import import_module
+    from ..intent_examples import load_intent_examples
 
-    return getattr(elimination if name in CONTROL_ONLY else projections, name)
+    package = load_intent_examples()
+    module = "elimination" if name in CONTROL_ONLY else "projections"
+    return getattr(import_module(f".linalg.{module}", package.__name__), name)
 
 
 def _device_array(a, device):

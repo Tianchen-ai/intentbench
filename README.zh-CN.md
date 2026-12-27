@@ -36,8 +36,14 @@ intentbench run examples/custom.py:bench --impl mine --case small \
 
 ## 怎样阅读一项性能结果
 
-左侧标签给出设备与参考语料。两种颜色分别表示同一批输入在两个生成目标上的表现。每根柱子为参考时延除以生成程序时延的几何平均。44 项与 32 项任务在两张卡、两个目标上共形成 304 项比较。
+两张图使用不同的手写参考程序。每张图展示八个算子，并在右下角给出该组**全部**算子的几何平均。灰色为参考值 1，蓝色和红色分别表示 IntentDSL 生成的 Triton 和 cuTile。读数为参考时延除以生成程序时延，越高越快。
 
-![算子比较](docs/assets/gpu.png)
+**以 44 个手写 Triton 程序为基线。** 例如分块分页解码在 H100 上的两项加速比分别为 4.13× 和 3.84×。
 
-[分组数据](docs/assets/gpu.csv) · [FlashInfer 同口径比较](docs/assets/flashinfer.png) · [四臂归因](docs/assets/interactions.png) · [Apache 2.0](LICENSE) · [第三方声明](THIRD_PARTY.md)
+![与 Triton 对照的八个算子和全组均值](docs/assets/gpu.png)
+
+**以 32 个手写 cuTile 程序为基线。** 例如稠密 Attention 在 5090 D 上两项均低于 1，在 H100 上则均高于 1。
+
+![与 cuTile 对照的八个算子和全组均值](docs/assets/cutile.png)
+
+两组在两张卡、两个目标上共形成 304 项比较。[逐项时延和形状](docs/assets/gpu-cases.csv) · [分组数据](docs/assets/gpu.csv) · [FlashInfer 对照与交互效应](docs/README.zh-CN.md) · [Apache 2.0](LICENSE) · [第三方声明](THIRD_PARTY.md)

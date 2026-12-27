@@ -81,7 +81,15 @@ intentbench run examples/center.py:bench --impl mean,sum --baseline mean \
 
 配对实验按协议用基线时延除以参测实现时延。比值大于 1 表示参测实现更快。固定可比任务后对比值取几何平均。[库对照](assets/table5.csv)为每个目标分别配对参考测量。
 
-![FlashInfer](assets/flashinfer.png)
+下表以 FlashInfer 0.7.0.post1 为参考。两张卡各有五个任务，两侧的同行未必对应同一任务。每个目标分别与自己的参考计时配对，取三轮时延的中位数后求比值。
+
+| RTX 5090 D | Triton | cuTile | H100 | Triton | cuTile |
+| :--- | ---: | ---: | :--- | ---: | ---: |
+| RMSNorm | 0.98 | 0.98 | RMSNorm | 0.97 | 0.98 |
+| SiLU × Mul | 1.04 | 1.05 | LayerNorm | 1.83 | 1.78 |
+| Causal attn. (FA2) | 0.99 | 1.04 | Causal attn. (FA3) | 0.88 | 0.89 |
+| Causal GQA (FA2) | 1.06 | 1.02 | Causal GQA (FA3) | 0.84 | 0.82 |
+| MoE projection | 1.54 | 1.44 | Paged decode | 1.47 | 1.35 |
 
 ## 05  运行硬件配置
 
@@ -93,11 +101,21 @@ intentbench artifact rebuild output/x86 --output output/tables
 
 这个示例依赖配置好的 CPU 主机和注册参考实现。依据[配置表](artifact-suites.md)同时替换设备型号和目标。可选标签包括 `H100`、`RTX 5090D`、`x86`、`K1`、`RISC-V` 与 `MLU370`。原生环境要求见[运行说明](operations.md)。仅检查正确性的结果无法生成性能结论。
 
+在编译器源码检出目录上测试时，先用 `python -m pip install -e ../intentdsl` 安装对应源码。给 `run` 加上 `--intent-root ../intentdsl` 可检查导入的模块与示例是否来自所选检出目录。该选项不会修改 Python 的导入路径。
+
 ## 06  分开考察两项编译决策
 
 外层组织和局部实现各有两种选择。按行排列四个时延 A、B、C、D。A/B 与 C/D 分别测得两种外层组织下的局部收益，两者之比 (C/D)/(A/B) 表示交互。在 [Q4_K 示例](assets/interactions.csv)中，两项局部收益分别是 3.047× 与 2.099×。交互小于 1 表明第二种组织下局部改动的边际收益较小。
 
-![条件收益](assets/interactions.png)
+下表给出三个例子。Q4_K 的外围变量为输出列数，局部变量为累加顺序。因果 Attention 的外围变量为完整或剪枝后的循环范围，局部变量为流水深度。
+
+| 目标 | 实验 | A | B | C | D | A/B | C/D | 交互 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| RVV C | Q4_K partial sums | 24.5474 | 8.0010 | 28.8702 | 13.7436 | 3.047 | 2.099 | 0.689 |
+| Triton | Causal pipeline | 4.6392 | 4.4345 | 2.1057 | 1.8937 | 1.040 | 1.122 | 1.079 |
+| cuTile | Causal pipeline | 3.6870 | 3.7255 | 1.6098 | 1.6439 | 0.999 | 0.979 | 0.980 |
+
+A 到 D 是各配置时延中位数，单位为毫秒。右侧三列使用同一轮的时延比值后取几何平均。直接相除两列中位数可能得到不同的结果。
 
 估计区间时以完整配对轮次为单位。结合实际工作量、生成代码和资源使用来判断。如果两个开关生成相同操作，便无法分辨目标效应。
 

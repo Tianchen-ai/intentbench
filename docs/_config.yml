@@ -1,0 +1,8 @@
+title: IntentBench
+theme: jekyll-theme-primer
+relative_links:
+  enabled: false
+readme_index:
+  enabled: false
+optional_front_matter:
+  enabled: false

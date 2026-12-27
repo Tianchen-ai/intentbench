@@ -9,8 +9,7 @@ import subprocess
 import sys
 import tempfile
 import traceback
-
-
+from .checkout import example_source, python_source
 
 # A device's Python launcher may set its own loader and module paths. Bind
 # the request after the launcher has run and before importing the worker.
@@ -138,14 +137,14 @@ def dispatch_request(request):
                   worker_env.get("PYTHONPATH", "").split(os.pathsep) if path),
                 str(Path(__file__).resolve().parent.parent),
             ]))
-            # A standalone candidate carries its Python package under
-            # ``python/``. Propagate that path into the bounded worker so every
-            # formal Bench run uses the selected candidate instead of relying
-            # on the caller's shell PYTHONPATH.
+            # Keep the selected library and its author programs together, even
+            # if another copy of the examples is on the inherited search path.
             if local_env.intent_root is not None:
-                candidate_python = Path(local_env.intent_root).expanduser().resolve() / "python"
-                if candidate_python.is_dir():
-                    python_paths.insert(0, str(candidate_python))
+                source = python_source(local_env.intent_root)
+                if source is not None:
+                    root = example_source(local_env.intent_root)
+                    selected = [str(source)] + ([str(root)] if root else [])
+                    python_paths = list(dict.fromkeys(selected + python_paths))
             library = (environment.options.get("compiler", {}).get("library")
                        or environment.compiler or worker_env.get("INTENTDSL_LIBRARY") or None)
             if library is not None:

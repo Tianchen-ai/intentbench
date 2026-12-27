@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import uuid
 
+from .checkout import python_source
 from .model import EnvironmentUnavailable
 
 
@@ -25,19 +26,19 @@ def load(reference):
 
 def intent_environment(environment):
     if environment.intent_root is not None:
-        root = Path(environment.intent_root).resolve()
-        if not (root / "python/intentdsl").is_dir():
-            raise EnvironmentUnavailable(f"IntentDSL checkout not found: {root}")
+        source = python_source(environment.intent_root)
+        if source is None:
+            raise EnvironmentUnavailable(f"IntentDSL checkout not found: {environment.intent_root}")
     try:
         module = importlib.import_module("intentdsl")
         if environment.intent_root is not None:
-            expected = root / "python/intentdsl"
+            expected = source / "intentdsl"
             if Path(module.__file__).resolve().parent != expected:
                 raise EnvironmentUnavailable("Use pip install -e for the selected IntentDSL checkout. "
                                              "--intent-root does not modify sys.path.")
         return module
     except ImportError as error:
-        raise EnvironmentUnavailable("install intentdsl or supply --intent-root") from error
+        raise EnvironmentUnavailable("Install intentdsl in the selected environment or select a checkout.") from error
 
 
 def load_workload(name):

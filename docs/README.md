@@ -81,7 +81,15 @@ Use `host_call` to include dispatch visible to a caller. Use `operator` with the
 
 In a paired study, divide the baseline latency by the participant latency within the specified protocol. A ratio above one favors the participant. Aggregate ratios geometrically over a fixed set of comparable tasks. The [library comparison](assets/table5.csv) pairs each generated target with its own reference measurement.
 
-![FlashInfer](assets/flashinfer.png)
+The reference is FlashInfer 0.7.0.post1. Each card has its own five tasks. Read each half independently. Each ratio divides the median reference latency by the median generated latency over three rounds.
+
+| RTX 5090 D | Triton | cuTile | H100 | Triton | cuTile |
+| :--- | ---: | ---: | :--- | ---: | ---: |
+| RMSNorm | 0.98 | 0.98 | RMSNorm | 0.97 | 0.98 |
+| SiLU × Mul | 1.04 | 1.05 | LayerNorm | 1.83 | 1.78 |
+| Causal attn. (FA2) | 0.99 | 1.04 | Causal attn. (FA3) | 0.88 | 0.89 |
+| Causal GQA (FA2) | 1.06 | 1.02 | Causal GQA (FA3) | 0.84 | 0.82 |
+| MoE projection | 1.54 | 1.44 | Paged decode | 1.47 | 1.35 |
 
 ## 05  Run a hardware profile
 
@@ -93,11 +101,21 @@ intentbench artifact rebuild output/x86 --output output/tables
 
 This example requires a configured CPU host and registered references. Replace the model and target together using the [profile table](artifact-suites.md). Device labels include `H100`, `RTX 5090D`, `x86`, `K1`, `RISC-V` and `MLU370`. Read [operations](operations.md) for native prerequisites. A check-only reconstruction cannot produce timing claims.
 
+To use a compiler checkout, install it with `python -m pip install -e ../intentdsl`, then pass `--intent-root ../intentdsl` to `run`. This checks the imported module and locates the matching examples. The option leaves the Python import path intact.
+
 ## 06  Separate two compiler decisions
 
 For two outer schedules and two local choices, denote the four times by A, B, C and D in row-major order. A/B and C/D measure the local effect under each schedule. Their ratio (C/D)/(A/B) measures interaction. In the [Q4_K example](assets/interactions.csv) the two local gains are 3.047× and 2.099×. A factor below one means that the second schedule reduces the marginal local gain.
 
-![Conditional effects](assets/interactions.png)
+Three examples illustrate the distinction. For Q4_K, the outer decision is the number of output columns and the local decision is the accumulation tree. For causal attention they are loop bounds and pipeline depth.
+
+| Target | Experiment | A | B | C | D | A/B | C/D | Interaction |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| RVV C | Q4_K partial sums | 24.5474 | 8.0010 | 28.8702 | 13.7436 | 3.047 | 2.099 | 0.689 |
+| Triton | Causal pipeline | 4.6392 | 4.4345 | 2.1057 | 1.8937 | 1.040 | 1.122 | 1.079 |
+| cuTile | Causal pipeline | 3.6870 | 3.7255 | 1.6098 | 1.6439 | 0.999 | 0.979 | 0.980 |
+
+A through D report median milliseconds. The three effect columns are geometric means of within-round ratios. Dividing two reported medians can give a different answer.
 
 Keep whole paired rounds together when estimating intervals. Inspect actual work, generated code and resource use. Two controls that emit the same operations cannot identify the requested effect.
 
