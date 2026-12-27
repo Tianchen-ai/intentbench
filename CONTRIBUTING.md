@@ -13,4 +13,6 @@ python -m pytest -q tests/test_catalog.py tests/test_checkout.py
 python -m pytest -q tests
 ```
 
+The native CPU reference in `tests/test_synaptic_transfer.py` uses C++17 and OpenMP. It invokes `c++` unless `CXX` is set. If your shell selects Clang, install its matching OpenMP runtime or use `CXX=g++ python -m pytest -q tests` with GCC and libgomp.
+
 [Checkout tests](tests/test_checkout.py) cover source selection. [Study configurations](tests/test_study_configurations.py) check the work and settings in each intervention. [Engine tests](tests/test_engine.py) exercise reference selection and output behavior. Some checks require additional hardware or toolchains.

@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 import sys
 import numpy as np
 import pytest
@@ -10,13 +11,17 @@ from intentbench.results import compare, read, save
 from intentbench.trees import clone
 
 
+CUSTOM_WORKLOAD = f"{Path(__file__).resolve().parents[1] / 'examples' / 'custom.py'}:bench"
+
+
 @pytest.fixture(autouse=True)
 def output_directory(tmp_path, monkeypatch):
     monkeypatch.setenv("INTENT_BENCH_OUTPUT_ROOT", str(tmp_path))
 
 
-def test_custom_mutation_and_repeated_measurements(tmp_path):
-    bench=load("examples/custom.py:bench")
+def test_custom_mutation_and_repeated_measurements(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    bench = load(CUSTOM_WORKLOAD)
     rows=benchmark(bench,measurement=Measurement(scope="host_call",samples=4,warmup=2))
     assert all(r.correctness=="passed" and len(r.samples_ms)==4 for r in rows)
     path=save(rows,tmp_path)
@@ -131,7 +136,7 @@ def test_expression_gap_does_not_remove_workload():
 
 
 def test_cross_scope_comparison_not_merged(tmp_path):
-    bench=load("examples/custom.py:bench")
+    bench = load(CUSTOM_WORKLOAD)
     rows=benchmark(bench,measurement=Measurement(scope="host_call",samples=1,warmup=0))
     left=read(save(rows,tmp_path/"a"))
     right=json.loads(json.dumps(left));right[0]["scope"]="operator"
@@ -293,7 +298,7 @@ def test_oracle_capture_transfers_numerical_permissions(tmp_path):
         )
 
     bench = Workload(
-        "examples/custom.py:bench",
+        "subnormal_ftz",
         [Case("ftz")],
         lambda c, s: (exact.copy(),),
         {"cand": Implementation("cand", prepare)},
@@ -617,7 +622,7 @@ def test_xdg_default_output_root_and_runs_latest_symlink(tmp_path, monkeypatch):
     assert root == (xdg_state / "intentbench").absolute()
 
     req = RunRequest(
-        "examples/custom.py:bench",
+        CUSTOM_WORKLOAD,
         ("mutable",),
         Environment(name="local", device="cpu"),
         Measurement(enabled=False),

@@ -13,4 +13,6 @@ python -m pytest -q tests/test_catalog.py tests/test_checkout.py
 python -m pytest -q tests
 ```
 
+`tests/test_synaptic_transfer.py` 中的 CPU 原生参考需要 C++17 和 OpenMP，默认调用 `c++`，也可用 `CXX` 指定工具链。使用 Clang 时请安装匹配的 OpenMP 运行库。装有 GCC 和 libgomp 的机器可用 `CXX=g++ python -m pytest -q tests`。
+
 [目录与装载](tests/test_checkout.py)检查配置选择，[实验对照](tests/test_study_configurations.py)检查各臂的工作量和设置，[运行器](tests/test_engine.py)检查参考选择与输出行为。个别测试需要特定设备或工具链。

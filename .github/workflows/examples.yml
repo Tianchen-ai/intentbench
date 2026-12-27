@@ -25,4 +25,4 @@ jobs:
           intentbench run --suite artifact --model H100 --target triton --plan
           python tools/summarize_operators.py
       - name: Check the catalog, plans and workload contracts
-        run: python -m pytest -q tests/test_catalog.py tests/test_checkout.py tests/test_study_configurations.py
+        run: python -m pytest -q tests/test_catalog.py tests/test_checkout.py tests/test_study_configurations.py tests/test_engine.py tests/test_synaptic_transfer.py
