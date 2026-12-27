@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intentbench"
+version = "1.0.0"
+description = "Reproducible operator benchmarks, baselines and numerical validation"
+readme = "PYPI.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY.md", "src/intentbench/references/*/LICENSE*"]
+keywords = ["benchmark", "kernels", "gpu", "triton", "intentdsl"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.urls]
+Homepage = "https://github.com/Tianchen-ai/intentbench"
+Documentation = "https://github.com/Tianchen-ai/intentbench/tree/main/docs"
+Repository = "https://github.com/Tianchen-ai/intentbench"
+Issues = "https://github.com/Tianchen-ai/intentbench/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+torch = ["torch"]
+compiler = ["intentdsl>=3,<4"]
+
+[project.scripts]
+intentbench = "intentbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+intentbench = ["**/*.json", "**/*.csv", "**/*.mojo", "**/*.cpp", "**/*.c", "**/*.h", "**/*.cu", "**/*.mlu", "**/*.cuh", "**/*.md", "references/*/LICENSE"]
+
+[tool.setuptools.data-files]
+"share/intentbench/results/v0.6" = ["results/v0.6/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

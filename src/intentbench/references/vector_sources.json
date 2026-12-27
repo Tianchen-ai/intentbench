@@ -1,0 +1,144 @@
+{
+  "causal_attention_f32": {
+    "arguments": [
+      "const float *",
+      "const float *",
+      "const float *",
+      "float *",
+      "const float *"
+    ],
+    "definition": "causal_attention",
+    "options": [
+      "--emit=artifact",
+      "--march=rv64gcv_zfh_zvfh",
+      "--abi=lp64d",
+      "--vlen-bits=128",
+      "--private-stack-bytes=65536"
+    ],
+    "parameters": [
+      "B",
+      "TQ",
+      "D",
+      "TK",
+      "DV"
+    ],
+    "source": "intentdsl/attention/causal/causal.py"
+  },
+  "causal_linear_attention_f32": {
+    "arguments": [
+      "const float *",
+      "const float *",
+      "const float *",
+      "float *",
+      "float *"
+    ],
+    "definition": "causal_linear_attention",
+    "options": [
+      "--emit=artifact",
+      "--march=rv64gcv_zfh_zvfh",
+      "--abi=lp64d",
+      "--vlen-bits=128",
+      "--private-stack-bytes=65536"
+    ],
+    "parameters": [
+      "B",
+      "S",
+      "D",
+      "DV"
+    ],
+    "source": "intentdsl/attention/linear/linear.py"
+  },
+  "i8_gemm_bias": {
+    "arguments": [
+      "const int8_t *",
+      "const int8_t *",
+      "const int32_t *",
+      "int32_t *"
+    ],
+    "definition": "gemm_bias",
+    "options": [
+      "--emit=artifact",
+      "--march=rv64gcv_zfh_zvfh",
+      "--abi=lp64d",
+      "--vlen-bits=256",
+      "--private-stack-bytes=65536",
+      "--matrix-extension=spacemit-ime1",
+      "--meta=MR=4"
+    ],
+    "parameters": [
+      "M",
+      "K",
+      "N"
+    ],
+    "source": "intentdsl/contraction/i8/i8.py"
+  },
+  "i8_gemv_bias": {
+    "arguments": [
+      "const int8_t *",
+      "const int8_t *",
+      "const int32_t *",
+      "int32_t *"
+    ],
+    "definition": "gemm_bias",
+    "options": [
+      "--emit=artifact",
+      "--march=rv64gcv_zfh_zvfh",
+      "--abi=lp64d",
+      "--vlen-bits=256",
+      "--private-stack-bytes=65536",
+      "--matrix-extension=spacemit-ime1",
+      "--meta=MR=1"
+    ],
+    "parameters": [
+      "M",
+      "K",
+      "N"
+    ],
+    "source": "intentdsl/contraction/i8/i8.py"
+  },
+  "q4_k_projection": {
+    "arguments": [
+      "const uint8_t *",
+      "const float *",
+      "uint8_t *",
+      "float *"
+    ],
+    "definition": "production_mul_mat_q4_k",
+    "options": [
+      "--emit=artifact",
+      "--march=rv64gcv_zfh_zvfh",
+      "--abi=lp64d",
+      "--vlen-bits=128",
+      "--private-stack-bytes=65536"
+    ],
+    "parameters": [
+      "N",
+      "K",
+      "M"
+    ],
+    "source": "rvv-reference/contraction/q4_k_projection/q4_k_projection.py"
+  },
+  "q4_k_projection_ime": {
+    "arguments": [
+      "const uint8_t *",
+      "const float *",
+      "uint8_t *",
+      "float *"
+    ],
+    "definition": "production_mul_mat_q4_k",
+    "options": [
+      "--emit=artifact",
+      "--march=rv64gcv_zfh_zvfh",
+      "--abi=lp64d",
+      "--vlen-bits=256",
+      "--private-stack-bytes=65536",
+      "--matrix-extension=spacemit-ime1"
+    ],
+    "parameters": [
+      "N",
+      "K",
+      "M"
+    ],
+    "source": "rvv-reference/contraction/q4_k_projection/q4_k_projection.py"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "description": "In-place CPU execution; select implementations with --impl",
+  "device": "cpu",
+  "threads": 8
+}

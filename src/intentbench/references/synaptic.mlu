@@ -1,0 +1,55 @@
+// A BANG C implementation for the MLU370. Each task owns a disjoint strip.
+#include <bang.h>
+#include <cnrt.h>
+
+__mlu_global__ void update(float *x, float *s0, float *u0, float *spikes,
+                           float *last_s, float *last_u, int batches,
+                           int steps, int width, int tile) {
+    __nram__ float s[8192], u[8192], fired[8192], delta[8192], tmp[8192];
+    int strips = (width + tile - 1) / tile;
+    for (int job = taskId; job < batches * strips; job += taskDim) {
+        int b = job / strips;
+        int col = (job % strips) * tile;
+        int start = b * width + col;
+        int live = width - col < tile ? width - col : tile;
+        int count = (live + 63) / 64 * 64;
+        int bytes = live * sizeof(float);
+        if (count != live) {
+            __bang_write_value(s, count, 0.0f);
+            __bang_write_value(u, count, 0.0f);
+            __bang_write_value(delta, count, 0.0f);
+            __sync_compute();
+        }
+        __memcpy(s, s0 + start, bytes, GDRAM2NRAM);
+        __memcpy(u, u0 + start, bytes, GDRAM2NRAM);
+        __sync_io();
+        __bang_gt_scalar(fired, u, 1.0f, count);
+        for (int t = 0; t < steps; ++t) {
+            int pos = (b * steps + t) * width + col;
+            __memcpy(delta, x + pos, bytes, GDRAM2NRAM);
+            __bang_mul_scalar(tmp, s, 0.5f, count);
+            __sync_io();
+            __bang_add(s, tmp, delta, count);
+            __bang_mul_scalar(tmp, u, 0.75f, count);
+            __bang_add(tmp, tmp, s, count);
+            __bang_sub(u, tmp, fired, count);
+            __bang_gt_scalar(fired, u, 1.0f, count);
+            __sync_compute();
+            __memcpy(spikes + pos, fired, bytes, NRAM2GDRAM);
+            __sync_io();
+        }
+        __memcpy(last_s + start, s, bytes, NRAM2GDRAM);
+        __memcpy(last_u + start, u, bytes, NRAM2GDRAM);
+        __sync_io();
+    }
+}
+
+extern "C" int synaptic(float *x, float *s, float *u, float *events,
+                        float *last_s, float *last_u, int batches, int steps,
+                        int width, int tile, void *queue) {
+    int jobs = batches * ((width + tile - 1) / tile);
+    cnrtDim3_t dims = {(unsigned)(jobs < 16 ? jobs : 16), 1, 1};
+    update<<<dims, cnrtFuncTypeBlock, (cnrtQueue_t)queue>>>(
+        x, s, u, events, last_s, last_u, batches, steps, width, tile);
+    return (int)cnrtGetLastError();
+}

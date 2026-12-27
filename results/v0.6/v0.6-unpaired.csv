@@ -1,0 +1,83 @@
+device,exit,workload,case,original_reason,original_evidence,disposition,reference,detail
+5090d,triton,corpus/mojo/dropout_residual_rms_norm,4096x4096-bf16-seed17-p0.1-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,cutile,corpus/mojo/dropout_residual_rms_norm,4096x4096-bf16-seed17-p0.1-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,triton,corpus/mojo/paged_mla_decode_partials,B8-HQ128-HK1-K8192-C512-R64-page16-split8-f16-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,cutile,corpus/mojo/paged_mla_decode_partials,B8-HQ128-HK1-K8192-C512-R64-page16-split8-f16-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,triton,corpus/mojo/qkv_projection,P3-T4096-K4096-N4096-f16-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,cutile,corpus/mojo/qkv_projection,P3-T4096-K4096-N4096-f16-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,triton,corpus/mojo/rotary_embedding_equivalent_index,rows65536-D128-heads32-f16-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,cutile,corpus/mojo/rotary_embedding_equivalent_index,rows65536-D128-heads32-f16-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,triton,corpus/mojo/selective_state_scan,B128-L4096-f32-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,cutile,corpus/mojo/selective_state_scan,B128-L4096-f32-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,triton,corpus/weft/q4_k_projection,N4096-K4096-Q4_K-f32-1core,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,cutile,corpus/weft/q4_k_projection,N4096-K4096-Q4_K-f32-1core,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,triton,cpu/histogram,large,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,cutile,cpu/histogram,large,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,triton,cpu/histogram,small,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,cutile,cpu/histogram,small,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+5090d,triton,program/q4_projection,author,missing implementation,no complete operator scheduled on this device,paired,aten:source,author default
+5090d,cutile,program/q4_projection,author,missing implementation,no complete operator scheduled on this device,paired,aten:source,author default
+mlu370,bangc,corpus/cutile/grouped_flash_decode,B8-QH32-KVH8-S8192-D128-bf16,missing implementation,no complete operator scheduled on this device,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+mlu370,bangc,corpus/mojo/dropout_residual_rms_norm,4096x4096-bf16-seed17-p0.1-8cores-host,reference unavailable,torch measurement_failed,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+mlu370,bangc,corpus/mojo/layer_norm_backward,4096x4096-partial128-bf16-8cores-host,reference unavailable,torch measurement_failed / aten:accelerator execution_failed,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+mlu370,bangc,corpus/mojo/paged_mla_decode_partials,B8-HQ128-HK1-K8192-C512-R64-page16-split8-f16-8cores-host,reference unavailable,torch measurement_failed,paired,aten:accelerator,author default
+mlu370,bangc,corpus/mojo/qkv_projection,P3-T4096-K4096-N4096-f16-8cores-host,reference unavailable,torch preparation_failed,paired,aten:accelerator,author default
+mlu370,bangc,corpus/mojo/rotary_embedding_equivalent_index,rows65536-D128-heads32-f16-8cores-host,reference unavailable,torch measurement_failed,paired,aten:accelerator,author default
+mlu370,bangc,corpus/mojo/selective_state_scan,B128-L4096-f32-8cores-host,reference unavailable,torch preparation_failed,paired,aten:accelerator,author default
+mlu370,bangc,corpus/triton/flaggems_histogram,N8388608-bins256-fp32,reference unavailable,torch preparation_failed,paired,aten:accelerator,author default
+mlu370,bangc,corpus/triton/flash_attention_backward,B2-H16-S2048-D128-fp16-causal,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+mlu370,bangc,corpus/triton/fused_add_rms_norm,8192x4096-bf16,missing implementation,no complete operator scheduled on this device,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+mlu370,bangc,corpus/triton/moe_expert_projection,T2048-E8-top2-4096x14336-bf16,missing implementation,no complete operator scheduled on this device,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+mlu370,bangc,corpus/weft/q4_k_projection,N4096-K4096-Q4_K-f32-1core,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+mlu370,bangc,cpu/histogram,large,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+mlu370,bangc,cpu/histogram,small,missing implementation,no complete operator scheduled on this device,paired,aten:accelerator,author default
+mlu370,bangc,group7/alibi_attention,2x32x8x2048x128-bf16,reference unavailable,torch preparation_failed,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+mlu370,bangc,group7/attention_unscaled_max,2x32x8x2048x128-bf16,reference unavailable,torch execution_failed,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+mlu370,bangc,group7/cross_entropy,4096x32768-bf16,reference unavailable,torch execution_failed,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+mlu370,bangc,group7/embedding_bag,4096x256-v32768-f32,reference unavailable,torch execution_failed,paired,torch,"author default (native cnnlEmbeddingBag_v2 with offsets[:-1], include_last_offset=False)"
+mlu370,bangc,group7/index_add,4096x256-n16384-f32,reference unavailable,torch measurement_failed,paired,torch,author default
+mlu370,bangc,group7/layer_norm_welford,4096x4096-f32,reference unavailable,torch measurement_failed,paired,aten:source,author default
+mlu370,bangc,group7/log_softmax_kl,2048x4096-f32,reference unavailable,torch measurement_failed,paired,aten:source,author default
+mlu370,bangc,group7/qk_norm_rope,4x32x8x2048x128-bf16,reference unavailable,torch execution_failed,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+mlu370,bangc,group7/radix_pass,128x4096-b8-i32,reference unavailable,torch measurement_failed,paired,torch,author default
+mlu370,bangc,group7/retention_recurrence,2x512x8x64-bf16,reference unavailable,torch execution_failed,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+mlu370,bangc,group7/sliding_window_attention,2x32x8x4096x128-w1024-f16,reference unavailable,torch measurement_failed,paired,aten:source,author default
+mlu370,bangc,group7/topk_rows,1024x4096-k8-f32,reference unavailable,torch measurement_failed,paired,torch,author default
+mlu370,bangc,group7/triangular_solve,32x128x64-f32,reference unavailable,torch measurement_failed,reference unavailable,,torch_mlu executes solve_triangular and cholesky on the CPU. No device trsm or potrf was available.
+mlu370,bangc,program/attention,author,missing implementation,no complete operator scheduled on this device,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+mlu370,bangc,program/causal_convolution,author,missing implementation,no complete operator scheduled on this device,paired,aten:source,author default
+mlu370,bangc,program/causal_linear_attention,author,missing implementation,no complete operator scheduled on this device,paired,aten:source,author default
+mlu370,bangc,program/cholesky,author,missing implementation,no complete operator scheduled on this device,reference unavailable,,torch_mlu executes solve_triangular and cholesky on the CPU. No device trsm or potrf was available.
+mlu370,bangc,program/csr_spmv,author,reference unavailable,torch preparation_failed,paired,aten:source,author default
+mlu370,bangc,program/dropout,author,missing implementation,no complete operator scheduled on this device,paired,aten:source,author default
+mlu370,bangc,program/fp8_gemm,author,reference unavailable,torch preparation_failed,reference unavailable,,"The tested MLU370 ISA, CNNL and torch_mlu lack FP8 E4M3 support. A change in precision would change the comparison."
+mlu370,bangc,program/gated_delta,author,missing implementation,no complete operator scheduled on this device,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+mlu370,bangc,program/histogram,author,missing implementation,no complete operator scheduled on this device,paired,aten:source,author default
+mlu370,bangc,program/int8_gemm,author,missing implementation,no complete operator scheduled on this device,reference unavailable,,torch._int_mm falls back to the CPU. The tested CNNL matrix calls expose half or float output rather than INT32.
+mlu370,bangc,program/jagged_mean,author,missing implementation,no complete operator scheduled on this device,paired,aten:source,author default
+mlu370,bangc,program/mamba_chunk_state,author,missing implementation,no complete operator scheduled on this device,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+mlu370,bangc,program/moe_alignment,author,missing implementation,no complete operator scheduled on this device,paired,aten:source,author default
+mlu370,bangc,program/nonzero,author,missing implementation,no complete operator scheduled on this device,paired,aten:source,author default
+mlu370,bangc,program/paged_decode,author,missing implementation,no complete operator scheduled on this device,paired,aten:source,author default
+mlu370,bangc,program/q4_projection,author,missing implementation,no complete operator scheduled on this device,paired,aten:source,author default
+mlu370,bangc,program/ragged_gemm,author,missing implementation,no complete operator scheduled on this device,paired,aten:source,author default
+mlu370,bangc,program/swiglu,author,reference unavailable,torch preparation_failed,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+mlu370,bangc,rms_norm_backward,4096x4096-bf16,reference unavailable,torch execution_failed,reference unavailable,,"On MLU370 the CNNL BF16 primitives for casts, elementwise operations, normalization and attention require MLU500. An FP32 composition changes precision."
+x86-mojo,mojo,corpus/cutile/grouped_flash_decode,B8-QH32-KVH8-S8192-D128-bf16,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-mojo,mojo,corpus/mojo/dropout_residual_rms_norm,4096x4096-bf16-seed17-p0.1-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-mojo,mojo,corpus/mojo/paged_mla_decode_partials,B8-HQ128-HK1-K8192-C512-R64-page16-split8-f16-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-mojo,mojo,corpus/mojo/rotary_embedding_equivalent_index,rows65536-D128-heads32-f16-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-mojo,mojo,corpus/mojo/selective_state_scan,B128-L4096-f32-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-mojo,mojo,corpus/triton/flaggems_histogram,N8388608-bins256-fp32,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-mojo,mojo,corpus/triton/flash_attention_backward,B2-H16-S2048-D128-fp16-causal,missing implementation,no complete operator scheduled on this device,paired,aten:sdpa,author exp2 with explicit afn and FTZ (fused SDPA)
+x86-mojo,mojo,corpus/triton/fused_add_rms_norm,8192x4096-bf16,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-mojo,mojo,corpus/triton/moe_expert_projection,T2048-E8-top2-4096x14336-bf16,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-weft,weft,corpus/cutile/grouped_flash_decode,B8-QH32-KVH8-S8192-D128-bf16,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-weft,weft,corpus/mojo/dropout_residual_rms_norm,4096x4096-bf16-seed17-p0.1-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-weft,weft,corpus/mojo/paged_mla_decode_partials,B8-HQ128-HK1-K8192-C512-R64-page16-split8-f16-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-weft,weft,corpus/mojo/rotary_embedding_equivalent_index,rows65536-D128-heads32-f16-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-weft,weft,corpus/mojo/selective_state_scan,B128-L4096-f32-8cores-host,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-weft,weft,corpus/triton/flaggems_histogram,N8388608-bins256-fp32,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-weft,weft,corpus/triton/flash_attention_backward,B2-H16-S2048-D128-fp16-causal,missing implementation,no complete operator scheduled on this device,paired,aten:sdpa,author exp2 with explicit afn and FTZ (fused SDPA)
+x86-weft,weft,corpus/triton/fused_add_rms_norm,8192x4096-bf16,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default
+x86-weft,weft,corpus/triton/moe_expert_projection,T2048-E8-top2-4096x14336-bf16,missing implementation,no complete operator scheduled on this device,paired,aten:cpu,author default

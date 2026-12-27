@@ -1,0 +1,9 @@
+{
+  "march": "rv64gcv_zfh_zvfh",
+  "abi": "lp64d",
+  "vlen_bits": 256,
+  "matrix_extension": "spacemit-ime1",
+  "required_extensions": [],
+  "cc": ["cc"],
+  "cflags": []
+}

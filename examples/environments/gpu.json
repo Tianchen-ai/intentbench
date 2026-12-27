@@ -1,0 +1,5 @@
+{
+  "description": "Local CUDA execution; select implementations with --impl",
+  "device": "cuda:0",
+  "threads": 8
+}

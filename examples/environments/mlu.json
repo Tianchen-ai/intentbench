@@ -1,0 +1,5 @@
+{
+  "description": "In-place Cambricon MLU execution; run directly on the MLU host",
+  "device": "mlu:0",
+  "options": {"neuware": "/usr/local/neuware"}
+}
