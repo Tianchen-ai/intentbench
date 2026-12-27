@@ -4,6 +4,8 @@
 
 工作负载规定计算内容，参测实现提供执行方式。独立参考函数判定正确性，性能基线提供加速比的分子。这两者可以是不同的程序。
 
+[首次调用](start.zh-CN.md) · [设备与依赖](targets.zh-CN.md) · [计时与归因](methods.zh-CN.md) · [数据与示例](../results/operators/README.zh-CN.md) · [开发指南](../CONTRIBUTING.zh-CN.md)
+
 ## 01  先看实验计划
 
 ```sh

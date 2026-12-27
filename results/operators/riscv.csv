@@ -1,0 +1,7 @@
+output_language,device,kernel,case,baseline,generated_ms,reference_ms,speedup,status
+RISC-V intrinsic C,RISC-V,softmax_row,N4096-f32-row-exp-sum-cold-1core,GGML,0.0258996,0.0259971,1.003764537,pass
+RISC-V intrinsic C,RISC-V,rms_norm,N4096-f32-row-cold-1core,GGML,0.0139667,0.0186548,1.335662683,pass
+RISC-V intrinsic C,RISC-V,q8_k_quantize,M128-K14336-f32-Q8_K-1core,GGML,4.599240,5.077997,1.104094807,pass
+RISC-V intrinsic C,RISC-V,q4_k_dequantize,N1024-K4096-Q4_K-f32-1core,GGML,11.602145,25.069472,2.160761825,pass
+RISC-V intrinsic C,RISC-V,q4_k_decode,M1-N4096-K4096-Q4_K-f32-1core,GGML,8.280945,13.629952,1.645941617,pass
+RISC-V intrinsic C,RISC-V,q4_k_prefill,M128-N4096-K4096-Q4_K-f32-1core,GGML,1061.669069,1711.840360,1.612404854,pass

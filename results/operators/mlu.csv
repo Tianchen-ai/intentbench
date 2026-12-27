@@ -1,0 +1,14 @@
+kernel,case,generated_p50_ms,source_p50_ms,ratio,status,note
+relu,8192x4096-fp16,0.560000,0.551500,1.015413,pass,MLU CNRT notifier timing; CNNL/CNNL Extra baseline with matching I/O dtype; both compared against the original numerical reference
+recurrent_gated_delta,B2-S2048-H8-K128-V128-bf16,33.005500,,,pass,MLU CNRT notifier timing; original native source is a numerical reference; no cross-device latency ratio
+chunk_gated_delta,B2-S2048-H8-K128-V128-C64-bf16,15.877500,,,pass,MLU CNRT notifier timing; original native source is a numerical reference; no cross-device latency ratio
+fused_softmax,8192x8192-fp16,3.216500,2.792000,1.152042,pass,MLU CNRT notifier timing; CNNL/CNNL Extra baseline with matching I/O dtype; both compared against the original numerical reference
+dense_gemm,M4096-N14336-K4096-fp16,13.017000,11.394500,1.142393,pass,MLU CNRT notifier timing; CNNL/CNNL Extra baseline with matching I/O dtype; both compared against the original numerical reference
+jagged_mean,B512-T33024-D128-fp32,8.449000,,,pass,MLU CNRT notifier timing; original native source is a numerical reference; no cross-device latency ratio
+mamba_chunk_state,B1-S2048-H32-G8-P64-N128-C256-bf16,4.966500,,,pass,MLU CNRT notifier timing; original native source is a numerical reference; no cross-device latency ratio
+mamba_state_passing,B1-C8-H32-state8192-fp32,0.110000,0.325000,0.338462,pass,"MLU CNRT notifier timing; CNNL FP32 exp and broadcast state-update library composition; all copies, gate layout conversion and ordered updates measured, including every incoming state and final state; both compared against the original numerical reference"
+mamba_chunk_scan,B1-S2048-H32-G8-P64-N128-C256-bf16,20.022500,,,pass,MLU CNRT notifier timing; original native source is a numerical reference; no cross-device latency ratio
+paged_gqa_decode,B16-QH32-KVH8-S8192-D128-page16-fp16,12.506500,10.947500,1.142407,pass,"MLU CNRT notifier timing; TMO linear cached attention plus Torch-MLU page gathering and materialization, all measured; matching FP16 I/O, GQA and page table, TMO native compute precision; native resident page layouts, initial layout conversion excluded; generated two-kernel sequence versus vendor-library composition; both compared against the original numerical reference"
+flaggems_triangular_solve,B4096-N16-fp32-lower,17.683500,,,pass,MLU CNRT notifier timing; original native source is a numerical reference; no cross-device latency ratio
+causal_attention_f32,B8-S128-D32-f32-8cores,0.028000,0.024000,1.166667,pass,MLU CNRT notifier timing; CNNL/CNNL Extra baseline with matching I/O dtype; both compared against the original numerical reference
+causal_linear_attention_f32,B8-S128-D32-f32-8cores,0.102000,,,pass,MLU CNRT notifier timing; original native source is a numerical reference; no cross-device latency ratio

@@ -60,9 +60,9 @@ candidate measurements. For a rehearsal on a public case, run the following
 commands from the same installed environment.
 
 ```bash
-intentbench run --suite revision --family tuning --tier small --select softmax \\
+intentbench run --suite revision --family tuning --tier small --select softmax \
   --device cpu --target mojo --threads 8 --jobs 1 --tuning-default-only --output defaults
-intentbench run --suite revision --family tuning --tier small --select softmax \\
+intentbench run --suite revision --family tuning --tier small --select softmax \
   --device cpu --target mojo --threads 8 --jobs 1 --tuning-defaults defaults --output evaluation
 ```
 
@@ -807,5 +807,4 @@ separate from these new measurements.
 
 Run metadata records the source workload, candidate root, compiler library,
 device, input profile, baseline, timing scope, and command. Historical tables
-remain under `results/` and new runs should use a separate output root. No hash
-gate is part of the reader-facing interface.
+remain under `results/` and new runs should use a separate output root.

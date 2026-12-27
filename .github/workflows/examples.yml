@@ -1,0 +1,28 @@
+name: Check IntentBench examples
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install the project
+        run: python -m pip install -e '.[test]'
+      - name: Exercise the CLI and the workload API
+        run: |
+          python examples/first_run.py --output output/check
+          intentbench run --suite artifact --model H100 --target triton --plan
+          python tools/summarize_operators.py
+      - name: Check the catalog, plans and workload contracts
+        run: python -m pytest -q tests/test_catalog.py tests/test_checkout.py tests/test_study_configurations.py

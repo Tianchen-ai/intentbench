@@ -4,6 +4,8 @@
 
 A workload states what to compute. Each participant supplies a way to run it. The oracle decides correctness, while a timing baseline supplies the numerator of a ratio. The oracle and baseline can be different programs.
 
+[First call](start.md) · [Devices](targets.md) · [Timing and attribution](methods.md) · [Results](../results/operators/README.md) · [Contributing](../CONTRIBUTING.md)
+
 ## 01  Plan without a device
 
 ```sh

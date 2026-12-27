@@ -1,6 +1,7 @@
 ---
 layout: default
-title: IntentBench handbook
+title: IntentBench Handbook
+lang: en
 permalink: /
 ---
 {% capture manual %}{% include_relative README.md %}{% endcapture %}

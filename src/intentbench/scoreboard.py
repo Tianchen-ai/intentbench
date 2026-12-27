@@ -234,13 +234,10 @@ INTENT_SCOREBOARD_TARGETS: tuple[str, ...] = (
     "doc/manual.en.md",
 )
 
-_EXIT_DISPLAY_META: tuple[tuple[str, str, str], ...] = (
-    ("triton", "Triton", "RTX 5090 D"),
-    ("cutile", "cuTile", "RTX 5090 D"),
-    ("bangc", "BANG C", "MLU370"),
-    ("mojo", "Mojo", "Xeon 8470Q"),
-    ("rvv", "RVV", "Xeon 8470Q"),
-)
+_EXIT_LABELS = {"triton": "Triton", "cutile": "cuTile", "bangc": "BANG C",
+                "mojo": "Mojo", "rvv": "RVV C"}
+_DEVICE_LABELS = {"5090d": "RTX 5090 D", "mlu370": "MLU370", "h100": "H100",
+                  "k1": "K1", "x86": "x86"}
 
 
 def default_scoreboard_csv_path() -> Path:
@@ -260,7 +257,7 @@ def default_scoreboard_csv_path() -> Path:
     for item in distribution("intentbench").files or ():
         if item.parts[-len(shared.parts):] == shared.parts and Path(item.locate()).is_file():
             return Path(item.locate()).resolve()
-    raise FileNotFoundError(f"Installed Intent-Bench has no {shared}")
+    raise FileNotFoundError(f"Installed IntentBench has no {shared}")
 
 
 def summarize_scoreboard_csv(csv_path: Path | str) -> dict[str, Any]:
@@ -268,14 +265,16 @@ def summarize_scoreboard_csv(csv_path: Path | str) -> dict[str, Any]:
     with Path(csv_path).open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     by_exit: dict[str, dict[str, int]] = {}
+    by_device: dict[str, dict[str, dict[str, int]]] = {}
     for row in rows:
         ex = row["exit"]
-        bucket = by_exit.setdefault(ex, {"faster": 0, "tie": 0, "slower": 0, "unpaired": 0})
+        device = row.get("device", "").strip() or "—"
         cls = row.get("classification", "")
-        if cls in ("faster", "tie", "slower"):
+        if cls not in ("faster", "tie", "slower"):
+            cls = "unpaired"
+        for groups, key in ((by_exit, ex), (by_device.setdefault(ex, {}), device)):
+            bucket = groups.setdefault(key, {"faster": 0, "tie": 0, "slower": 0, "unpaired": 0})
             bucket[cls] += 1
-        else:
-            bucket["unpaired"] += 1
     totals = {k: sum(b[k] for b in by_exit.values()) for k in ("faster", "tie", "slower", "unpaired")}
     total_calls = sum(totals.values())
     paired_calls = totals["faster"] + totals["tie"] + totals["slower"]
@@ -284,6 +283,7 @@ def summarize_scoreboard_csv(csv_path: Path | str) -> dict[str, Any]:
         "paired_calls": paired_calls,
         "totals": totals,
         "by_exit": by_exit,
+        "by_device": by_device,
     }
 
 
@@ -326,9 +326,9 @@ def render_inline_scoreboard_summary(
     paired = summary["paired_calls"]
     fast, tied, slow, unp = totals["faster"], totals["tie"], totals["slower"], totals["unpaired"]
     return (
-        f"The five-exit same-semantics scoreboard covers **{total_calls}** full calls (**{paired}** matched on the same device: "
-        f"**{fast} faster, {tied} tied, {slow} slower**, plus **{unp}** without a same-semantics device reference, "
-        f"benchmarked against the fastest mature same-device implementation). [Measurements and hardware]({md_link})"
+        f"The [scoreboard]({md_link}) covers **{total_calls} complete calls**. "
+        f"Of {paired} matched calls, {fast} are faster, {tied} tied and {slow} slower. "
+        f"{unp} have no matched reference."
     )
 
 
@@ -348,44 +348,25 @@ def render_readme_scoreboard_summary(
     paired = summary["paired_calls"]
     fast, tied, slow, unp = totals["faster"], totals["tie"], totals["slower"], totals["unpaired"]
 
-    ordered_exits = [m for m in _EXIT_DISPLAY_META if m[0] in by_exit]
-    known = {m[0] for m in ordered_exits}
-    for ex in by_exit:
-        if ex not in known:
-            ordered_exits.append((ex, ex, "—"))
-
-    lead = (
-        f"Across RTX 5090 D, Xeon 8470Q, and MLU370, this same-semantics scoreboard "
-        f"([per-row CSV]({csv_link}) · [unpaired audit CSV]({unpaired_csv_link})) evaluates "
-        if self_page
-        else f"Across RTX 5090 D, Xeon 8470Q, and MLU370, the [same-semantics scoreboard]({md_link}) ([per-row CSV]({csv_link})) evaluates "
-    )
-    tail = (
-        "Each row's primary baseline is the fastest mature implementation available on the same device—including Inductor (`torch.compile`), "
-        "library kernels, and eager execution—with every candidate required to pass the numerical criteria."
-        if self_page
-        else (
-            "Each row's primary baseline is the fastest mature implementation available on the same device—including Inductor (`torch.compile`), "
-            f"library kernels, and eager execution—with every candidate required to pass the numerical criteria; see the [scoreboard details]({md_link})."
-        )
-    )
-    para = (
-        lead
-        + f"**{total_calls} complete calls**, of which **{paired}** "
-        f"have a same-device reference under matching numerical semantics: **{fast} faster, {tied} tied, and {slow} slower** "
-        f"(classified from the interquartile spread across three interleaved rounds; the remaining **{unp}** rows on MLU370 "
-        "have no same-semantics device reference because CNNL/`torch_mlu` lacks BF16, FP8, INT32-output, or device linear-algebra primitives). "
-        + tail
-    )
+    # A backend has no fixed device. The same implementation can be measured
+    # on multiple hosts, including a device absent from the original archive.
+    by_device = summary.get("by_device", {})
+    details = (f"[Recorded rows]({csv_link}) and [unpaired cases]({unpaired_csv_link})"
+               if self_page else f"[Scoreboard]({md_link}) and [recorded rows]({csv_link})")
     lines = [
-        para,
+        f"{details} cover **{total_calls} complete calls**. "
+        f"Of {paired} matched calls, {fast} are faster, {tied} tied and {slow} slower. "
+        f"{unp} have no matched reference.",
         "",
         "| Exit | Device | Faster | Tied | Slower | Unpaired |",
         "|---|---|---:|---:|---:|---:|",
     ]
-    for ex_key, label, dev_label in ordered_exits:
-        b = by_exit[ex_key]
-        lines.append(f"| {label} | {dev_label} | {b['faster']} | {b['tie']} | {b['slower']} | {b['unpaired']} |")
+    for ex, group in by_exit.items():
+        label = _EXIT_LABELS.get(ex, ex)
+        for device, counts in by_device.get(ex, {"—": group}).items():
+            host = _DEVICE_LABELS.get(device.lower(), device)
+            lines.append(f"| {label} | {host} | {counts['faster']} | {counts['tie']} | "
+                         f"{counts['slower']} | {counts['unpaired']} |")
     return "\n".join(lines)
 
 

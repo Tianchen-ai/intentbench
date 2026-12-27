@@ -1,0 +1,205 @@
+family,name,workload,tier,parameters,target,device,baseline,state,candidate_ms,reference_ms,speedup
+pointwise_reduction,relu,program/relu,small,"{""cols"":256,""rows"":64}",triton,NVIDIA H100 80GB HBM3,cutile,same_run,0.004064000211656094,0.004064000211656094,1.0
+pointwise_reduction,relu,program/relu,medium,"{""cols"":4096,""rows"":512}",triton,NVIDIA H100 80GB HBM3,cutile,same_run,0.00687999976798892,0.007104000076651573,1.0325581854965862
+pointwise_reduction,relu,program/relu,large,"{""cols"":8192,""rows"":4096}",triton,NVIDIA H100 80GB HBM3,cutile,same_run,0.048895999789237976,0.049167999997735023,1.005562831513201
+pointwise_reduction,relu,program/relu,tail,"{""cols"":4093,""rows"":17}",triton,NVIDIA H100 80GB HBM3,cutile,verified,,,
+pointwise_reduction,relu,program/relu,small,"{""cols"":256,""rows"":64}",bangc,MLU370,cnnl,same_run,0.003,0.003,1.0
+pointwise_reduction,relu,program/relu,medium,"{""cols"":4096,""rows"":512}",bangc,MLU370,cnnl,same_run,0.041,0.042,1.024390243902439
+pointwise_reduction,relu,program/relu,large,"{""cols"":8192,""rows"":4096}",bangc,MLU370,cnnl,same_run,0.535,0.548,1.0242990654205608
+pointwise_reduction,relu,program/relu,tail,"{""cols"":4093,""rows"":17}",bangc,MLU370,cnnl,verified,,,
+pointwise_reduction,softmax,program/softmax,small,"{""cols"":256,""rows"":64}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.0044479998759925365,0.0044479998759925365,1.0
+pointwise_reduction,softmax,program/softmax,medium,"{""cols"":4096,""rows"":512}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.0077760000713169575,0.007712000049650669,0.9917695446142853
+pointwise_reduction,softmax,program/softmax,large,"{""cols"":8192,""rows"":4096}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.049855999648571014,0.05129599943757057,1.0288831795400744
+pointwise_reduction,softmax,program/softmax,tail,"{""cols"":4093,""rows"":17}",cutile,NVIDIA H100 80GB HBM3,triton,verified,,,
+pointwise_reduction,softmax,program/softmax,small,"{""cols"":256,""rows"":64}",mojo,cpu,aten:cpu,same_run,0.004568,0.0073075,1.599715411558669
+pointwise_reduction,softmax,program/softmax,medium,"{""cols"":4096,""rows"":512}",mojo,cpu,aten:cpu,same_run,0.173433,0.2638075,1.5210917184157569
+pointwise_reduction,softmax,program/softmax,large,"{""cols"":8192,""rows"":4096}",mojo,cpu,aten:cpu,same_run,2.7191665,3.622459,1.3321946265519231
+pointwise_reduction,softmax,program/softmax,tail,"{""cols"":4093,""rows"":17}",mojo,cpu,aten:cpu,verified,,,
+pointwise_reduction,softmax,program/softmax,small,"{""cols"":256,""rows"":64}",bangc,MLU370,cnnl,same_run,0.006,0.01,1.6666666666666667
+pointwise_reduction,softmax,program/softmax,medium,"{""cols"":4096,""rows"":512}",bangc,MLU370,cnnl,same_run,0.078,0.1,1.2820512820512822
+pointwise_reduction,softmax,program/softmax,large,"{""cols"":8192,""rows"":4096}",bangc,MLU370,cnnl,same_run,1.125,1.157,1.0284444444444445
+pointwise_reduction,softmax,program/softmax,tail,"{""cols"":4093,""rows"":17}",bangc,MLU370,cnnl,verified,,,
+pointwise_reduction,cumsum,program/cumsum,small,"{""cols"":256,""rows"":64}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.004224000032991171,0.008736000396311283,2.068181895852164
+pointwise_reduction,cumsum,program/cumsum,medium,"{""cols"":4096,""rows"":512}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.009375999681651592,0.050624001771211624,5.399317778378396
+pointwise_reduction,cumsum,program/cumsum,large,"{""cols"":8192,""rows"":4096}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.09270399808883667,0.2199840024113655,2.372972114973494
+pointwise_reduction,cumsum,program/cumsum,tail,"{""cols"":4093,""rows"":17}",triton,NVIDIA H100 80GB HBM3,torch,verified,,,
+pointwise_reduction,cumsum,program/cumsum,small,"{""cols"":256,""rows"":64}",rvv,cpu,aten:cpu,same_run,0.047122,0.163822,3.4765502313144605
+pointwise_reduction,cumsum,program/cumsum,medium,"{""cols"":4096,""rows"":512}",rvv,cpu,aten:cpu,same_run,8.649747,16.243651999999997,1.8779337707796537
+pointwise_reduction,cumsum,program/cumsum,large,"{""cols"":8192,""rows"":4096}",rvv,cpu,aten:cpu,same_run,111.705341,256.90883,2.299879555445787
+pointwise_reduction,cumsum,program/cumsum,tail,"{""cols"":4093,""rows"":17}",rvv,cpu,aten:cpu,verified,,,
+matrix_quantization,gemm,program/gemm,small,"{""k"":128,""m"":128,""n"":128}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.004608000162988901,0.00508800009265542,1.104166647718861
+matrix_quantization,gemm,program/gemm,medium,"{""k"":512,""m"":512,""n"":512}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.006463999859988689,0.007199999876320362,1.1138613911314288
+matrix_quantization,gemm,program/gemm,large,"{""k"":2048,""m"":2048,""n"":2048}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.030880000442266464,0.03542400151491165,1.1471502916957754
+matrix_quantization,gemm,program/gemm,tail,"{""k"":257,""m"":127,""n"":193}",triton,NVIDIA H100 80GB HBM3,triton,verified,,,
+matrix_quantization,gemm,program/gemm,small,"{""k"":128,""m"":128,""n"":128}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.004927999805659056,0.00508800009265542,1.0324675919858253
+matrix_quantization,gemm,program/gemm,medium,"{""k"":512,""m"":512,""n"":512}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.006624000146985054,0.0071680000983178616,1.0821255946952857
+matrix_quantization,gemm,program/gemm,large,"{""k"":2048,""m"":2048,""n"":2048}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.03187200054526329,0.03513599932193756,1.102409598419744
+matrix_quantization,gemm,program/gemm,tail,"{""k"":257,""m"":127,""n"":193}",cutile,NVIDIA H100 80GB HBM3,triton,verified,,,
+matrix_quantization,gemm,program/gemm,small,"{""k"":128,""m"":128,""n"":128}",bangc,MLU370,cnnl,same_run,0.007,0.007,1.0
+matrix_quantization,gemm,program/gemm,medium,"{""k"":512,""m"":512,""n"":512}",bangc,MLU370,cnnl,same_run,0.024,0.026000000000000002,1.0833333333333335
+matrix_quantization,gemm,program/gemm,large,"{""k"":2048,""m"":2048,""n"":2048}",bangc,MLU370,cnnl,same_run,0.433,0.41600000000000004,0.9607390300230948
+matrix_quantization,gemm,program/gemm,tail,"{""k"":257,""m"":127,""n"":193}",bangc,MLU370,cnnl,verified,,,
+matrix_quantization,int8_gemm,program/int8_gemm,small,"{""k"":128,""m"":128,""n"":128}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.0049600000493228436,0.01321600005030632,2.6645161126783887
+matrix_quantization,int8_gemm,program/int8_gemm,medium,"{""k"":512,""m"":512,""n"":512}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.008352000266313553,0.028543999418616295,3.4176243424876214
+matrix_quantization,int8_gemm,program/int8_gemm,large,"{""k"":2048,""m"":2048,""n"":2048}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.11446399986743927,0.15667200088500977,1.3687447674941604
+matrix_quantization,int8_gemm,program/int8_gemm,tail,"{""k"":257,""m"":127,""n"":193}",triton,NVIDIA H100 80GB HBM3,aten:padded_int_mm,verified,,,
+matrix_quantization,int8_gemm,program/int8_gemm,small,"{""k"":128,""m"":128,""n"":128}",mojo,cpu,aten:cpu,same_run,0.007628,0.0188595,2.4724042999475615
+matrix_quantization,int8_gemm,program/int8_gemm,medium,"{""k"":512,""m"":512,""n"":512}",mojo,cpu,aten:cpu,same_run,0.06175,0.071195,1.1529554655870444
+matrix_quantization,int8_gemm,program/int8_gemm,large,"{""k"":2048,""m"":2048,""n"":2048}",mojo,cpu,aten:cpu,same_run,1.487398,1.700803,1.1434753845305696
+matrix_quantization,int8_gemm,program/int8_gemm,tail,"{""k"":257,""m"":127,""n"":193}",mojo,cpu,aten:cpu,verified,,,
+matrix_quantization,q4_projection,program/q4_projection,small,"{""blocks"":2,""rows"":512}",mojo,cpu,ggml,same_run,0.006542,0.00896,1.3696117395291958
+matrix_quantization,q4_projection,program/q4_projection,medium,"{""blocks"":8,""rows"":2048}",mojo,cpu,ggml,same_run,0.023932,0.02773,1.1586996490055157
+matrix_quantization,q4_projection,program/q4_projection,large,"{""blocks"":16,""rows"":4096}",mojo,cpu,ggml,same_run,0.0788345,0.076516,0.9705902872473345
+matrix_quantization,q4_projection,program/q4_projection,tail,"{""blocks"":16,""rows"":1027}",mojo,cpu,ggml,verified,,,
+matrix_quantization,q4_projection,program/q4_projection,small,"{""blocks"":2,""rows"":512}",rvv,cpu,ggml,same_run,0.125699,0.229817,1.8283120788550424
+matrix_quantization,q4_projection,program/q4_projection,medium,"{""blocks"":8,""rows"":2048}",rvv,cpu,ggml,same_run,2.005683,3.327751,1.6591609940354484
+matrix_quantization,q4_projection,program/q4_projection,large,"{""blocks"":16,""rows"":4096}",rvv,cpu,ggml,same_run,7.968653,13.2231545,1.6593964500650236
+matrix_quantization,q4_projection,program/q4_projection,tail,"{""blocks"":16,""rows"":1027}",rvv,cpu,ggml,verified,,,
+attention_streaming,attention,program/attention,small,"{""seq"":128}",triton,NVIDIA H100 80GB HBM3,cutile,same_run,0.008576000109314919,0.009631999768316746,1.1231342870267504
+attention_streaming,attention,program/attention,medium,"{""seq"":512}",triton,NVIDIA H100 80GB HBM3,cutile,same_run,0.01651199907064438,0.017983999103307724,1.0891472938173985
+attention_streaming,attention,program/attention,large,"{""seq"":2048}",triton,NVIDIA H100 80GB HBM3,cutile,same_run,0.04358400031924248,0.05507199838757515,1.2635829199748947
+attention_streaming,attention,program/attention,tail,"{""seq"":257}",triton,NVIDIA H100 80GB HBM3,cutile,verified,,,
+attention_streaming,attention,program/attention,small,"{""seq"":128}",cutile,NVIDIA H100 80GB HBM3,cutile,same_run,0.006560000125318766,0.009664000011980534,1.473170705390945
+attention_streaming,attention,program/attention,medium,"{""seq"":512}",cutile,NVIDIA H100 80GB HBM3,cutile,same_run,0.013567999936640263,0.018015999346971512,1.327830146749888
+attention_streaming,attention,program/attention,large,"{""seq"":2048}",cutile,NVIDIA H100 80GB HBM3,cutile,same_run,0.04745600000023842,0.05523199960589409,1.163857038216803
+attention_streaming,attention,program/attention,tail,"{""seq"":257}",cutile,NVIDIA H100 80GB HBM3,cutile,verified,,,
+attention_streaming,causal_linear_attention,program/causal_linear_attention,small,"{""seq"":128}",mojo,cpu,aten:cpu,same_run,0.023784,0.040979,1.722965018499832
+attention_streaming,causal_linear_attention,program/causal_linear_attention,medium,"{""seq"":512}",mojo,cpu,aten:cpu,same_run,0.087404,0.20285999999999998,2.320946409775296
+attention_streaming,causal_linear_attention,program/causal_linear_attention,large,"{""seq"":2048}",mojo,cpu,aten:cpu,same_run,0.3207995,1.826542,5.693718350558527
+attention_streaming,causal_linear_attention,program/causal_linear_attention,tail,"{""seq"":257}",mojo,cpu,aten:cpu,verified,,,
+attention_streaming,causal_linear_attention,program/causal_linear_attention,small,"{""seq"":128}",rvv,cpu,aten:cpu,same_run,0.556276,1.408325,2.5317018889903573
+attention_streaming,causal_linear_attention,program/causal_linear_attention,medium,"{""seq"":512}",rvv,cpu,aten:cpu,same_run,2.164555,19.361695,8.944884745363366
+attention_streaming,causal_linear_attention,program/causal_linear_attention,large,"{""seq"":2048}",rvv,cpu,aten:cpu,same_run,8.733861,336.278478,38.50284290075146
+attention_streaming,causal_linear_attention,program/causal_linear_attention,tail,"{""seq"":257}",rvv,cpu,aten:cpu,verified,,,
+attention_streaming,paged_decode,program/paged_decode,small,"{""pages"":16}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.008927999995648861,0.009503999724984169,1.0645160987473148
+attention_streaming,paged_decode,program/paged_decode,medium,"{""pages"":128}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.012575999833643436,0.017775999382138252,1.4134859746565618
+attention_streaming,paged_decode,program/paged_decode,large,"{""pages"":512}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.02940800040960312,0.04608000069856644,1.5669205677622036
+attention_streaming,paged_decode,program/paged_decode,tail,"{""last_page"":7,""pages"":33}",triton,NVIDIA H100 80GB HBM3,triton,verified,,,
+attention_streaming,paged_decode,program/paged_decode,small,"{""pages"":16}",bangc,MLU370,torch,same_run,0.052,0.351,6.75
+attention_streaming,paged_decode,program/paged_decode,medium,"{""pages"":128}",bangc,MLU370,torch,same_run,0.103,1.063,10.320388349514563
+attention_streaming,paged_decode,program/paged_decode,large,"{""pages"":512}",bangc,MLU370,torch,same_run,0.2,3.3895,16.947499999999998
+attention_streaming,paged_decode,program/paged_decode,tail,"{""last_page"":7,""pages"":33}",bangc,MLU370,torch,verified,,,
+normalization,layer_norm,program/layer_norm,small,"{""cols"":256,""rows"":64}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.004383999854326248,0.004608000162988901,1.051094962615385
+normalization,layer_norm,program/layer_norm,medium,"{""cols"":4096,""rows"":512}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.009983999654650688,0.011103999800980091,1.1121795057161976
+normalization,layer_norm,program/layer_norm,large,"{""cols"":8192,""rows"":4096}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.09388799965381622,0.11142399907112122,1.1867757272704043
+normalization,layer_norm,program/layer_norm,tail,"{""cols"":4093,""rows"":17}",triton,NVIDIA H100 80GB HBM3,triton,verified,,,
+normalization,layer_norm,program/layer_norm,small,"{""cols"":256,""rows"":64}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.004608000162988901,0.004767999984323978,1.0347221822212993
+normalization,layer_norm,program/layer_norm,medium,"{""cols"":4096,""rows"":512}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.00979200005531311,0.011103999800980091,1.1339869013741573
+normalization,layer_norm,program/layer_norm,large,"{""cols"":8192,""rows"":4096}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.09382399916648865,0.11196800321340561,1.193383400921984
+normalization,layer_norm,program/layer_norm,tail,"{""cols"":4093,""rows"":17}",cutile,NVIDIA H100 80GB HBM3,triton,verified,,,
+normalization,batch_norm,program/batch_norm,small,"{""channels"":16,""groups"":4,""length"":128}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.004863999783992767,0.00854399986565113,1.7565789977559414
+normalization,batch_norm,program/batch_norm,medium,"{""channels"":16,""groups"":16,""length"":512}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.00687999976798892,0.017472000792622566,2.539535084567274
+normalization,batch_norm,program/batch_norm,large,"{""channels"":16,""groups"":32,""length"":2048}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.01974399946630001,0.06691200286149979,3.388979166845519
+normalization,batch_norm,program/batch_norm,tail,"{""channels"":16,""groups"":3,""length"":257}",triton,NVIDIA H100 80GB HBM3,torch,verified,,,
+normalization,batch_norm,program/batch_norm,small,"{""channels"":16,""groups"":4,""length"":128}",mojo,cpu,aten:cpu,same_run,0.004902999999999999,0.0203905,4.158780338568224
+normalization,batch_norm,program/batch_norm,medium,"{""channels"":16,""groups"":16,""length"":512}",mojo,cpu,aten:cpu,same_run,0.012983,0.019125,1.4730801817761687
+normalization,batch_norm,program/batch_norm,large,"{""channels"":16,""groups"":32,""length"":2048}",mojo,cpu,aten:cpu,same_run,0.055549,0.0587105,1.0569137158184665
+normalization,batch_norm,program/batch_norm,tail,"{""channels"":16,""groups"":3,""length"":257}",mojo,cpu,aten:cpu,verified,,,
+normalization,weighted_rms_norm,weighted_rms_norm,small,"{""columns"":256,""rows"":64}",mojo,cpu,ggml,same_run,0.003603,0.006784999999999999,1.8831529281154593
+normalization,weighted_rms_norm,weighted_rms_norm,medium,"{""columns"":4096,""rows"":512}",mojo,cpu,ggml,same_run,0.079921,0.213538,2.671863465171857
+normalization,weighted_rms_norm,weighted_rms_norm,large,"{""columns"":8192,""rows"":4096}",mojo,cpu,ggml,same_run,3.961632,5.926379,1.495943843345369
+normalization,weighted_rms_norm,weighted_rms_norm,tail,"{""columns"":4093,""rows"":17}",mojo,cpu,ggml,verified,,,
+normalization,weighted_rms_norm,weighted_rms_norm,small,"{""columns"":256,""rows"":64}",rvv,cpu,ggml,same_run,0.030668,0.07313,2.384570236076692
+normalization,weighted_rms_norm,weighted_rms_norm,medium,"{""columns"":4096,""rows"":512}",rvv,cpu,ggml,same_run,4.5100735,8.539786,1.8934915362244096
+normalization,weighted_rms_norm,weighted_rms_norm,large,"{""columns"":8192,""rows"":4096}",rvv,cpu,ggml,same_run,105.909802,186.285564,1.758907678819001
+normalization,weighted_rms_norm,weighted_rms_norm,tail,"{""columns"":4093,""rows"":17}",rvv,cpu,ggml,verified,,,
+normalization,weighted_rms_norm,weighted_rms_norm,small,"{""columns"":256,""rows"":64}",bangc,MLU370,cnnl,same_run,0.005,0.011,2.1999999999999997
+normalization,weighted_rms_norm,weighted_rms_norm,medium,"{""columns"":4096,""rows"":512}",bangc,MLU370,cnnl,same_run,0.075,0.087,1.16
+normalization,weighted_rms_norm,weighted_rms_norm,large,"{""columns"":8192,""rows"":4096}",bangc,MLU370,cnnl,same_run,1.056,1.1055000000000001,1.046875
+normalization,weighted_rms_norm,weighted_rms_norm,tail,"{""columns"":4093,""rows"":17}",bangc,MLU370,cnnl,verified,,,
+multi_step_recurrence,gated_delta,program/gated_delta,small,"{""seq"":128}",cutile,NVIDIA H100 80GB HBM3,cutile,same_run,0.02630399912595749,0.06284800171852112,2.389294548618694
+multi_step_recurrence,gated_delta,program/gated_delta,medium,"{""seq"":512}",cutile,NVIDIA H100 80GB HBM3,cutile,same_run,0.09145600348711014,0.22307200729846954,2.439118251322992
+multi_step_recurrence,gated_delta,program/gated_delta,large,"{""seq"":2048}",cutile,NVIDIA H100 80GB HBM3,cutile,same_run,0.3434560000896454,0.8715199828147888,2.537501113933993
+multi_step_recurrence,gated_delta,program/gated_delta,tail,"{""seq"":129}",cutile,NVIDIA H100 80GB HBM3,cutile,verified,,,
+multi_step_recurrence,gated_delta,program/gated_delta,small,"{""seq"":128}",mojo,cpu,ggml,same_run,0.036452,0.297159,8.152062986941733
+multi_step_recurrence,gated_delta,program/gated_delta,medium,"{""seq"":512}",mojo,cpu,ggml,same_run,0.167115,1.161981,6.95318194057984
+multi_step_recurrence,gated_delta,program/gated_delta,large,"{""seq"":2048}",mojo,cpu,ggml,same_run,0.500276,4.3662410000000005,8.727664329290231
+multi_step_recurrence,gated_delta,program/gated_delta,tail,"{""seq"":129}",mojo,cpu,ggml,verified,,,
+multi_step_recurrence,mamba_chunk_state,program/mamba_chunk_state,small,"{""chunks"":2}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.005375999957323074,0.005311999935656786,0.9880952339705456
+multi_step_recurrence,mamba_chunk_state,program/mamba_chunk_state,medium,"{""chunks"":8}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.005504000000655651,0.005824000108987093,1.0581395545591066
+multi_step_recurrence,mamba_chunk_state,program/mamba_chunk_state,large,"{""chunks"":32}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.0074880002066493034,0.008704000152647495,1.1623931506997542
+multi_step_recurrence,mamba_chunk_state,program/mamba_chunk_state,tail,"{""chunks"":7}",triton,NVIDIA H100 80GB HBM3,triton,verified,,,
+multi_step_recurrence,mamba_chunk_state,program/mamba_chunk_state,small,"{""chunks"":2}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.00470399996265769,0.005024000070989132,1.0680272344540256
+multi_step_recurrence,mamba_chunk_state,program/mamba_chunk_state,medium,"{""chunks"":8}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.005247999913990498,0.005791999865323305,1.103658529010752
+multi_step_recurrence,mamba_chunk_state,program/mamba_chunk_state,large,"{""chunks"":32}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.007615999784320593,0.0081599997356534,1.0714285670612498
+multi_step_recurrence,mamba_chunk_state,program/mamba_chunk_state,tail,"{""chunks"":7}",cutile,NVIDIA H100 80GB HBM3,triton,verified,,,
+multi_step_recurrence,retention_recurrence,group7/retention_recurrence,small,"{""seq"":128}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.02284800074994564,0.06761600077152252,2.959383690132424
+multi_step_recurrence,retention_recurrence,group7/retention_recurrence,medium,"{""seq"":512}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.07715199887752533,0.15110400319099426,1.958523504113792
+multi_step_recurrence,retention_recurrence,group7/retention_recurrence,large,"{""seq"":2048}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.28201599419116974,1.4671840071678162,5.202485097966672
+multi_step_recurrence,retention_recurrence,group7/retention_recurrence,tail,"{""seq"":129}",triton,NVIDIA H100 80GB HBM3,torch,verified,,,
+multi_step_recurrence,retention_recurrence,group7/retention_recurrence,small,"{""seq"":128}",mojo,cpu,aten:cpu,same_run,0.153395,0.483652,3.1529841259493465
+multi_step_recurrence,retention_recurrence,group7/retention_recurrence,medium,"{""seq"":512}",mojo,cpu,aten:cpu,same_run,0.667126,2.448512,3.6702392051876256
+multi_step_recurrence,retention_recurrence,group7/retention_recurrence,large,"{""seq"":2048}",mojo,cpu,aten:cpu,same_run,2.549991,178.237234,69.89720120580819
+multi_step_recurrence,retention_recurrence,group7/retention_recurrence,tail,"{""seq"":129}",mojo,cpu,aten:cpu,verified,,,
+indexing_scatter,embedding,program/embedding,small,"{""tokens"":128}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.004544000141322613,0.004736000206321478,1.042253534116964
+indexing_scatter,embedding,program/embedding,medium,"{""tokens"":4096}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.004544000141322613,0.0049600000493228436,1.0915492726809526
+indexing_scatter,embedding,program/embedding,large,"{""tokens"":16384}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.0050559998489916325,0.0054720002226531506,1.0822785573746576
+indexing_scatter,embedding,program/embedding,tail,"{""tokens"":257}",triton,NVIDIA H100 80GB HBM3,triton,verified,,,
+indexing_scatter,embedding,program/embedding,small,"{""tokens"":128}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.004639999940991402,0.004767999984323978,1.0275862165862932
+indexing_scatter,embedding,program/embedding,medium,"{""tokens"":4096}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.004896000027656555,0.004927999805659056,1.0065359023328717
+indexing_scatter,embedding,program/embedding,large,"{""tokens"":16384}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.005791999865323305,0.005344000179320574,0.9226519861153822
+indexing_scatter,embedding,program/embedding,tail,"{""tokens"":257}",cutile,NVIDIA H100 80GB HBM3,triton,verified,,,
+indexing_scatter,nonzero,program/nonzero,small,"{""rows"":128}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.008832000195980072,0.03855999931693077,4.3659418547659845
+indexing_scatter,nonzero,program/nonzero,medium,"{""rows"":4096}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.08390399813652039,0.5035520195960999,6.00152591985866
+indexing_scatter,nonzero,program/nonzero,large,"{""rows"":16384}",cutile,NVIDIA H100 80GB HBM3,triton,same_run,0.33081600069999695,1.9568639993667603,5.91526405985833
+indexing_scatter,nonzero,program/nonzero,tail,"{""empty_rows"":true,""rows"":257}",cutile,NVIDIA H100 80GB HBM3,triton,verified,,,
+indexing_scatter,nonzero,program/nonzero,small,"{""rows"":128}",mojo,cpu,aten:cpu,same_run,0.2694225,1.747537,6.4862325900769235
+indexing_scatter,nonzero,program/nonzero,medium,"{""rows"":4096}",mojo,cpu,aten:cpu,same_run,8.035418,97.539036,12.138638711763345
+indexing_scatter,nonzero,program/nonzero,large,"{""rows"":16384}",mojo,cpu,aten:cpu,same_run,32.42799,371.65524,11.46093976222393
+indexing_scatter,nonzero,program/nonzero,tail,"{""empty_rows"":true,""rows"":257}",mojo,cpu,aten:cpu,verified,,,
+indexing_scatter,index_add,group7/index_add,small,"{""updates"":128}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.009312000125646591,0.010495999827980995,1.1271477326416157
+indexing_scatter,index_add,group7/index_add,medium,"{""updates"":4096}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.01190400030463934,0.013248000293970108,1.1129032220208337
+indexing_scatter,index_add,group7/index_add,large,"{""updates"":16384}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.019807999953627586,0.024447999894618988,1.234248785937706
+indexing_scatter,index_add,group7/index_add,tail,"{""updates"":257}",triton,NVIDIA H100 80GB HBM3,torch,verified,,,
+indexing_scatter,index_add,group7/index_add,small,"{""updates"":128}",bangc,MLU370,torch,same_run,0.045,0.047,1.0444444444444445
+indexing_scatter,index_add,group7/index_add,medium,"{""updates"":4096}",bangc,MLU370,torch,same_run,0.194,0.25299998474121094,1.3041236326866543
+indexing_scatter,index_add,group7/index_add,large,"{""updates"":16384}",bangc,MLU370,torch,same_run,0.693,0.887,1.2799422799422802
+indexing_scatter,index_add,group7/index_add,tail,"{""updates"":257}",bangc,MLU370,torch,verified,,,
+sparse_irregular,csr_spmv,program/csr_spmv,small,"{""irregular"":false,""rows"":512}",mojo,cpu,aten:cpu,same_run,0.005379999999999999,0.0071865,1.3357806691449816
+sparse_irregular,csr_spmv,program/csr_spmv,medium,"{""irregular"":false,""rows"":8192}",mojo,cpu,aten:cpu,same_run,0.014792,0.016898,1.1423742563547863
+sparse_irregular,csr_spmv,program/csr_spmv,large,"{""irregular"":false,""rows"":32768}",mojo,cpu,aten:cpu,same_run,0.060599,0.063224,1.0433175464941666
+sparse_irregular,csr_spmv,program/csr_spmv,tail,"{""irregular"":true,""rows"":4093}",mojo,cpu,aten:cpu,verified,,,
+sparse_irregular,csr_spmv,program/csr_spmv,small,"{""irregular"":false,""rows"":512}",rvv,cpu,aten:cpu,same_run,0.068959,0.152085,2.2054409141663887
+sparse_irregular,csr_spmv,program/csr_spmv,medium,"{""irregular"":false,""rows"":8192}",rvv,cpu,aten:cpu,same_run,2.586635,3.103261,1.1997289915276026
+sparse_irregular,csr_spmv,program/csr_spmv,large,"{""irregular"":false,""rows"":32768}",rvv,cpu,aten:cpu,same_run,25.989508,26.676463,1.0264320124875006
+sparse_irregular,csr_spmv,program/csr_spmv,tail,"{""irregular"":true,""rows"":4093}",rvv,cpu,aten:cpu,verified,,,
+sparse_irregular,ragged_gemm,program/ragged_gemm,small,"{""empty_segment"":false,""k"":128,""n"":128}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.005344000179320574,0.010879999957978725,2.035928067532735
+sparse_irregular,ragged_gemm,program/ragged_gemm,medium,"{""empty_segment"":false,""k"":256,""n"":256}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.006096000084653497,0.013472000136971474,2.2099737450606085
+sparse_irregular,ragged_gemm,program/ragged_gemm,large,"{""empty_segment"":false,""k"":1024,""n"":1024}",triton,NVIDIA H100 80GB HBM3,triton,same_run,0.010528000071644783,0.046911999583244324,4.455926981762956
+sparse_irregular,ragged_gemm,program/ragged_gemm,tail,"{""empty_segment"":true,""k"":256,""n"":256}",triton,NVIDIA H100 80GB HBM3,triton,verified,,,
+sparse_irregular,ragged_gemm,program/ragged_gemm,small,"{""empty_segment"":false,""k"":128,""n"":128}",cutile,NVIDIA H100 80GB HBM3,cutile,same_run,0.006240000016987324,0.014431999996304512,2.312820505932032
+sparse_irregular,ragged_gemm,program/ragged_gemm,medium,"{""empty_segment"":false,""k"":256,""n"":256}",cutile,NVIDIA H100 80GB HBM3,cutile,same_run,0.006783999968320131,0.015424000099301338,2.2735849309151255
+sparse_irregular,ragged_gemm,program/ragged_gemm,large,"{""empty_segment"":false,""k"":1024,""n"":1024}",cutile,NVIDIA H100 80GB HBM3,cutile,same_run,0.011136000044643879,0.023552000522613525,2.114942567186987
+sparse_irregular,ragged_gemm,program/ragged_gemm,tail,"{""empty_segment"":true,""k"":256,""n"":256}",cutile,NVIDIA H100 80GB HBM3,cutile,verified,,,
+sparse_irregular,embedding_bag,group7/embedding_bag,small,"{""bags"":128}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.0077760000713169575,0.011711999773979187,1.506172796625968
+sparse_irregular,embedding_bag,group7/embedding_bag,medium,"{""bags"":1024}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.01321600005030632,0.017952000722289085,1.3583535603779748
+sparse_irregular,embedding_bag,group7/embedding_bag,large,"{""bags"":4096}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.028384000062942505,0.04950400069355965,1.7440811930588644
+sparse_irregular,embedding_bag,group7/embedding_bag,tail,"{""bags"":257}",triton,NVIDIA H100 80GB HBM3,torch,verified,,,
+sparse_irregular,embedding_bag,group7/embedding_bag,small,"{""bags"":128}",bangc,MLU370,torch,same_run,0.035,0.124,3.5428571428571427
+sparse_irregular,embedding_bag,group7/embedding_bag,medium,"{""bags"":1024}",bangc,MLU370,torch,same_run,0.256,0.83,3.2421874999999996
+sparse_irregular,embedding_bag,group7/embedding_bag,large,"{""bags"":4096}",bangc,MLU370,torch,same_run,0.9475,2.9175,3.079155672823219
+sparse_irregular,embedding_bag,group7/embedding_bag,tail,"{""bags"":257}",bangc,MLU370,torch,verified,,,
+multi_kernel_programs,moe_alignment,program/moe_alignment,small,"{""tokens"":128}",triton,NVIDIA H100 80GB HBM3,cutile,same_run,0.01548799965530634,0.017855999991297722,1.1528925870798352
+multi_kernel_programs,moe_alignment,program/moe_alignment,medium,"{""tokens"":1024}",triton,NVIDIA H100 80GB HBM3,cutile,same_run,0.015807999297976494,0.02239999920129776,1.417004060986078
+multi_kernel_programs,moe_alignment,program/moe_alignment,large,"{""tokens"":4096}",triton,NVIDIA H100 80GB HBM3,cutile,same_run,0.019551999866962433,0.03516799956560135,1.7986906610523108
+multi_kernel_programs,moe_alignment,program/moe_alignment,tail,"{""tokens"":4095}",triton,NVIDIA H100 80GB HBM3,cutile,verified,,,
+multi_kernel_programs,moe_alignment,program/moe_alignment,small,"{""tokens"":128}",cutile,NVIDIA H100 80GB HBM3,cutile,same_run,0.017055999487638474,0.017855999991297722,1.0469043461357428
+multi_kernel_programs,moe_alignment,program/moe_alignment,medium,"{""tokens"":1024}",cutile,NVIDIA H100 80GB HBM3,cutile,same_run,0.017535999417304993,0.022431999444961548,1.2791970911464021
+multi_kernel_programs,moe_alignment,program/moe_alignment,large,"{""tokens"":4096}",cutile,NVIDIA H100 80GB HBM3,cutile,same_run,0.021247999742627144,0.03519999980926514,1.6566265171138852
+multi_kernel_programs,moe_alignment,program/moe_alignment,tail,"{""tokens"":4095}",cutile,NVIDIA H100 80GB HBM3,cutile,verified,,,
+multi_kernel_programs,group_norm_backward,program/group_norm_backward,small,"{""length"":64}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.013104000128805637,0.028351999819278717,2.1636141285556336
+multi_kernel_programs,group_norm_backward,program/group_norm_backward,medium,"{""length"":256}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.02070399932563305,0.03929600119590759,1.8979908460128425
+multi_kernel_programs,group_norm_backward,program/group_norm_backward,large,"{""length"":1024}",triton,NVIDIA H100 80GB HBM3,torch,same_run,0.033824000507593155,0.09859199821949005,2.914853262178645
+multi_kernel_programs,group_norm_backward,program/group_norm_backward,tail,"{""length"":257}",triton,NVIDIA H100 80GB HBM3,torch,verified,,,
+multi_kernel_programs,group_norm_backward,program/group_norm_backward,small,"{""length"":64}",mojo,cpu,aten:cpu,same_run,0.045284,0.13295099999999999,2.9359376380178426
+multi_kernel_programs,group_norm_backward,program/group_norm_backward,medium,"{""length"":256}",mojo,cpu,aten:cpu,same_run,0.204154,0.482756,2.364665889475592
+multi_kernel_programs,group_norm_backward,program/group_norm_backward,large,"{""length"":1024}",mojo,cpu,aten:cpu,same_run,0.7528269999999999,1.959837,2.603303282161772
+multi_kernel_programs,group_norm_backward,program/group_norm_backward,tail,"{""length"":257}",mojo,cpu,aten:cpu,verified,,,
+multi_kernel_programs,histogram,program/histogram,small,"{""samples"":16384}",cutile,NVIDIA H100 80GB HBM3,cub,same_run,0.006335999816656113,0.010432000271975994,1.6464647370336551
+multi_kernel_programs,histogram,program/histogram,medium,"{""samples"":262144}",cutile,NVIDIA H100 80GB HBM3,cub,same_run,0.009119999594986439,0.011008000001311302,1.2070175976063375
+multi_kernel_programs,histogram,program/histogram,large,"{""samples"":8388608}",cutile,NVIDIA H100 80GB HBM3,cub,same_run,0.03411199897527695,0.033984001725912094,0.9962477353069334
+multi_kernel_programs,histogram,program/histogram,tail,"{""samples"":8193}",cutile,NVIDIA H100 80GB HBM3,cub,verified,,,
+multi_kernel_programs,histogram,program/histogram,small,"{""samples"":16384}",bangc,MLU370,aten:source,same_run,0.014,0.114,8.142857142857142
+multi_kernel_programs,histogram,program/histogram,medium,"{""samples"":262144}",bangc,MLU370,aten:source,same_run,0.14,0.734,5.242857142857142
+multi_kernel_programs,histogram,program/histogram,large,"{""samples"":8388608}",bangc,MLU370,aten:source,same_run,0.98,20.137999999999998,20.548979591836734
+multi_kernel_programs,histogram,program/histogram,tail,"{""samples"":8193}",bangc,MLU370,aten:source,verified,,,

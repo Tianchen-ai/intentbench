@@ -7,7 +7,7 @@ try:
 
     __version__ = _pkg_version("intentbench")
 except Exception:
-    __version__ = "1.0.1"
+    __version__ = "1.0.2"
 
 _EXPORTS = {
     "Case": (".model", "Case"),

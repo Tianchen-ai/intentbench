@@ -1,6 +1,7 @@
 ---
 layout: default
-title: IntentBench 使用手册
+title: IntentBench 评测指南
+lang: zh
 permalink: /zh/
 ---
 {% capture manual %}{% include_relative README.zh-CN.md %}{% endcapture %}
